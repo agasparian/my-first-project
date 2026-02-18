@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Быстрое SEO в Яндекс</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0b0d14;
+      --surface: #13172a;
+      --surface2: #1a1f38;
+      --accent1: #5b6ef5;
+      --accent2: #8b5cf6;
+      --accent3: #06b6d4;
+      --text: #e8eaf6;
+      --muted: #8892b0;
+      --border: rgba(255,255,255,0.07);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Background glow blobs ── */
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.18;
+      pointer-events: none;
+      z-index: 0;
+    }
+    body::before {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, var(--accent1), transparent 70%);
+      top: -150px; left: -100px;
+    }
+    body::after {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, var(--accent2), transparent 70%);
+      bottom: -100px; right: -80px;
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      text-align: center;
+      padding: 80px 0 60px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(91,110,245,0.15);
+      border: 1px solid rgba(91,110,245,0.35);
+      color: #a5b4fc;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 6vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.13;
+      letter-spacing: -0.02em;
+      margin-bottom: 22px;
+      background: linear-gradient(135deg, #a5b4fc 0%, #c084fc 40%, #06b6d4 80%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 40px;
+      line-height: 1.65;
+    }
+
+    /* ── Timer strip ── */
+    .timer-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(6,182,212,0.1);
+      border: 1px solid rgba(6,182,212,0.25);
+      border-radius: 12px;
+      padding: 12px 22px;
+      font-size: 14px;
+      color: #67e8f9;
+      margin-bottom: 56px;
+    }
+    .timer-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #22d3ee;
+      animation: blink 1.4s ease-in-out infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; } 50% { opacity: 0.2; }
+    }
+
+    /* ── CTA button ── */
+    .cta-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .cta-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 18px 44px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+      background: linear-gradient(135deg, #5b6ef5 0%, #8b5cf6 100%);
+      box-shadow: 0 0 0 0 rgba(91,110,245,0.6);
+      animation: pulse 2.2s ease-out infinite;
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+    .cta-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 12px 40px rgba(91,110,245,0.45);
+      animation: none;
+    }
+    @keyframes pulse {
+      0%   { box-shadow: 0 0 0 0 rgba(91,110,245,0.7); }
+      60%  { box-shadow: 0 0 0 18px rgba(91,110,245,0); }
+      100% { box-shadow: 0 0 0 0 rgba(91,110,245,0); }
+    }
+
+    .cta-link {
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(136,146,176,0.4);
+      transition: color 0.2s;
+    }
+    .cta-link:hover { color: #a5b4fc; border-bottom-color: #a5b4fc; }
+
+    /* ── Section label ── */
+    .section-label {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent1);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.4rem, 4vw, 2.1rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 48px;
+    }
+
+    /* ── Advantages ── */
+    .advantages { padding: 20px 0 70px; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 28px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(91,110,245,0.4);
+      box-shadow: 0 20px 50px rgba(91,110,245,0.1);
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(91,110,245,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .card-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+    }
+    .icon-blue  { background: rgba(91,110,245,0.15); }
+    .icon-purple{ background: rgba(139,92,246,0.15); }
+    .icon-cyan  { background: rgba(6,182,212,0.15); }
+
+    .card-num {
+      position: absolute;
+      top: 20px; right: 24px;
+      font-size: 52px;
+      font-weight: 900;
+      color: rgba(255,255,255,0.04);
+      line-height: 1;
+      user-select: none;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ── Fit section ── */
+    .fit { padding: 20px 0 70px; }
+
+    .fit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .fit-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 22px;
+      transition: border-color 0.25s;
+    }
+    .fit-item:hover { border-color: rgba(6,182,212,0.35); }
+
+    .fit-icon {
+      flex-shrink: 0;
+      width: 42px; height: 42px;
+      border-radius: 12px;
+      background: rgba(6,182,212,0.12);
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .fit-item h4 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+    .fit-item p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── Bottom CTA ── */
+    .bottom-cta {
+      text-align: center;
+      padding: 30px 0 80px;
+    }
+    .bottom-cta h2 {
+      font-size: clamp(1.5rem, 4vw, 2.4rem);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .bottom-cta p {
+      color: var(--muted);
+      font-size: 16px;
+      margin-bottom: 36px;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0 0 60px;
+    }
+
+    /* ── Mobile ── */
+    @media (max-width: 600px) {
+      .hero { padding: 56px 0 40px; }
+      .cta-btn { padding: 16px 30px; font-size: 15px; }
+      .card { padding: 26px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="badge">SEO · Яндекс · Быстрый результат</div>
+    <h1 class="hero-title">Быстрое SEO<br>в&nbsp;Яндекс</h1>
+    <p class="hero-sub">Вывод сайта в&nbsp;Топ&nbsp;10&nbsp;Яндекс за&nbsp;2–3&nbsp;недели — без&nbsp;обещаний «через полгода», с&nbsp;реальным трафиком уже в&nbsp;первые дни</p>
+
+    <div class="timer-strip">
+      <span class="timer-dot"></span>
+      Первые заявки — уже через 2–3 дня после старта
+    </div>
+
+    <div class="cta-wrap">
+      <a href="https://medsprint.ru/services/bistroe-seo" class="cta-btn" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        Начать бесплатный тест-драйв
+      </a>
+      <a href="https://medsprint.ru/services/bistroe-seo" class="cta-link" target="_blank" rel="noopener">medsprint.ru/services/bistroe-seo</a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ADVANTAGES -->
+  <section class="advantages">
+    <p class="section-label">Почему это работает</p>
+    <h2 class="section-title">3 причины выбрать нас прямо сейчас</h2>
+
+    <div class="cards">
+
+      <!-- Card 1 -->
+      <div class="card">
+        <span class="card-num">1</span>
+        <div class="card-icon icon-blue">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+          </svg>
+        </div>
+        <h3>Заявки с поиска уже через 2–3 дня</h3>
+        <p>Мы запускаем быстрые механики: точечная оптимизация страниц, работа с позициями, которые уже «рядом с топом». Реальный трафик — не через месяцы, а почти сразу.</p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card">
+        <span class="card-num">2</span>
+        <div class="card-icon icon-purple">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="14" rx="2"/>
+            <path d="M16 7V5a2 2 0 0 0-4 0v2"/>
+            <path d="M8 7V5a2 2 0 0 1 4 0v2"/>
+            <line x1="12" y1="12" x2="12" y2="16"/>
+            <line x1="10" y1="14" x2="14" y2="14"/>
+          </svg>
+        </div>
+        <h3>Бесплатный тест-драйв 7 дней</h3>
+        <p>Попробуйте без риска и без оплаты. 7 дней полноценной работы — вы увидите первый результат своими глазами, прежде чем принять любое решение о деньгах.</p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="card">
+        <span class="card-num">3</span>
+        <div class="card-icon icon-cyan">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <polyline points="9 12 11 14 15 10"/>
+          </svg>
+        </div>
+        <h3>Решение — когда уже виден результат</h3>
+        <p>Мы не просим платить авансом за обещания. Вы покупаете продолжение только тогда, когда уже видите рост позиций и заявки — никакого кота в мешке.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- FIT -->
+  <section class="fit">
+    <p class="section-label">Для кого</p>
+    <h2 class="section-title">Подходит вам, если…</h2>
+
+    <div class="fit-grid">
+
+      <div class="fit-item">
+        <div class="fit-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            <circle cx="12" cy="12" r="5"/>
+          </svg>
+        </div>
+        <div>
+          <h4>Хотите заявки в 3 раза дешевле контекста</h4>
+          <p>SEO-трафик не требует оплаты за каждый клик. После выхода в топ стоимость лида падает кратно.</p>
+        </div>
+      </div>
+
+      <div class="fit-item">
+        <div class="fit-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+        </div>
+        <div>
+          <h4>Пробовали SEO — результата не было</h4>
+          <p>Классическое SEO работает долго. Наш метод даёт движение уже в первые дни — другая механика, другой темп.</p>
+        </div>
+      </div>
+
+      <div class="fit-item">
+        <div class="fit-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+            <polyline points="17 6 23 6 23 12"/>
+          </svg>
+        </div>
+        <div>
+          <h4>Хотите долгосрочный возврат инвестиций</h4>
+          <p>В отличие от рекламы — SEO не заканчивается, когда заканчивается бюджет. Позиции работают на вас месяцами.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- BOTTOM CTA -->
+  <section class="bottom-cta">
+    <h2>Попробуйте бесплатно —<br>убедитесь сами</h2>
+    <p>7 дней тест-драйва без оплаты. Первые заявки уже через 2–3 дня.</p>
+    <div class="cta-wrap">
+      <a href="https://medsprint.ru/services/bistroe-seo" class="cta-btn" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        Запустить тест-драйв бесплатно
+      </a>
+      <a href="https://medsprint.ru/services/bistroe-seo" class="cta-link" target="_blank" rel="noopener">medsprint.ru/services/bistroe-seo</a>
+    </div>
+  </section>
+
+</div><!-- /wrapper -->
+
+</body>
+</html>
